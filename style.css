@@ -1,0 +1,168 @@
+/* --- 1. 全体の背景と配置 --- */
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
+    background-color: #f7f6f2;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px 0;
+    box-sizing: border-box;
+}
+
+/* --- 2. アプリ全体のコンテナ設定 --- */
+#app-container {
+    display: flex;
+    width: 95%;
+    max-width: 650px; /* 縦並びに合わせて横幅を少しスマートに調整 */
+    height: auto;
+}
+
+#main-panel {
+    width: 100%;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    height: auto;
+    box-sizing: border-box;
+    border: 3px solid #e0dcd3;
+}
+
+/* --- 3. 上部：メイン案内・結果画像エリア --- */
+#guide-area {
+    display: block;
+    text-align: center;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+#guide-img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* --- 4. 中央：テキスト表示（問題文・解説）エリア --- */
+#speech-bubble {
+    background-color: #faf9f6;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e6e4dc;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+    white-space: pre-wrap;
+    margin-bottom: 15px;
+}
+
+/* --- 5. 下部：選択肢ボタンのコンテナ（完全縦並び） --- */
+#options {
+    display: flex;
+    flex-direction: column; 
+    gap: 16px; /* ボタンとボタンの間の余白 */
+    width: 100%;
+}
+
+/* --- 6. 通常のコントロールボタン（開始する・次へ・戻るなど） --- */
+button {
+    background-color: #6d675b;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #575249;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* --- 7. 画像付きの2択ボタン専用スタイル（統合・最適化） --- */
+.image-option {
+    display: flex !important;
+    flex-direction: column !important; /* ボタン内を「上画像・下テキスト」に固定 */
+    align-items: center;
+    background-color: #ffffff !important;
+    color: #444 !important;
+    border: 2px solid #e0dcd3 !important;
+    border-radius: 12px !important;
+    padding: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 12px !important;
+    height: auto !important;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02) !important;
+    transition: all 0.25s ease !important; /* ふわっと動かすアニメーション */
+}
+
+/* 選択肢ボタン内の画像サイズ制御 */
+.option-thumbnail {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 200px; /* 縦に長くなりすぎないよう上限を設定 */
+    object-fit: cover !important;
+    border-radius: 8px !important;
+    flex-shrink: 0;
+}
+
+/* 選択肢ボタン内のテキスト制御 */
+.option-text {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    font-weight: bold !important;
+    width: 100% !important;
+    padding: 0 4px !important;
+    box-sizing: border-box !important;
+}
+
+/* --- 8. 画像付きボタンのホバー・アクティブ挙動 --- */
+.image-option:hover {
+    background-color: #fbfbfa !important;
+    border-color: #a8a297 !important;
+    transform: translateY(-4px) !important; /* ふわっと4px浮き上がる */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07) !important; /* 影を広げて立体感を出す */
+}
+
+.image-option:active {
+    transform: translateY(-1px) !important; /* クリックした瞬間に少し沈む */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04) !important;
+}
+
+.image-option:hover .option-thumbnail {
+    filter: brightness(1.03); /* ホバー時に画像をほんの少し明るくする */
+    transition: filter 0.25s ease;
+}
+
+/* --- 9. レスポンシブ対応（スマホ表示用の微調整） --- */
+@media (max-width: 600px) {
+    #main-panel {
+        padding: 15px;
+    }
+    #speech-bubble {
+        padding: 15px;
+        font-size: 15px;
+    }
+    .option-thumbnail {
+        max-height: 160px; /* スマホ画面では画像の最大高さを少し縮める */
+    }
+    .option-text {
+        font-size: 13px;
+    }
+}
